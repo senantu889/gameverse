@@ -161,7 +161,11 @@ footer {
 
 <script>
 function playGame(game) {
-  alert("Game " + game + " akan segera hadir!");
+  if (game === "snake") {
+    window.location.href = "snake.html";
+  } else {
+    alert("Game segera hadir!");
+  }
 }
 
 function searchGames() {
