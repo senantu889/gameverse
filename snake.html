@@ -160,6 +160,49 @@ button:active {
   font-size: 12px;
   line-height: 1.6;
 }
+
+.mode-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.mode-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 115px;
+  margin: 0;
+  padding: 12px;
+  color: #aab5c8;
+  background: #111a2b;
+  border: 1px solid #33445b;
+  border-radius: 14px;
+}
+
+.mode-card.active {
+  color: #65e6bd;
+  background: #12332f;
+  border: 2px solid #65e6bd;
+  box-shadow: 0 0 15px rgba(101,230,189,.15);
+}
+
+.mode-icon {
+  font-size: 28px;
+}
+
+.mode-card strong {
+  font-size: 14px;
+}
+
+.mode-card small {
+  font-size: 11px;
+  color: #929bb0;
+}
+
 </style>
 </head>
 
@@ -208,9 +251,30 @@ button:active {
     <option value="hard">Hard</option>
   </select>
 
-  <label for="controlMode" style="display:block;margin-top:15px">
-    Control Mode
-  </label>
+  
+<label>Control Mode</label>
+
+<div class="mode-options">
+  <button type="button" class="mode-card active"
+    id="swipeMode" onclick="setControlMode('swipe')">
+    <span class="mode-icon">👆</span>
+    <strong>SWIPE</strong>
+    <small>Geser layar</small>
+  </button>
+
+  <button type="button" class="mode-card"
+    id="buttonMode" onclick="setControlMode('buttons')">
+    <span class="mode-icon">🎮</span>
+    <strong>D-PAD</strong>
+    <small>Tombol arah</small>
+  </button>
+</div>
+
+<select id="controlMode" hidden>
+  <option value="swipe">Swipe</option>
+  <option value="buttons">Buttons</option>
+</select>
+
 
   <select id="controlMode">
     <option value="swipe">Swipe Layar</option>
@@ -515,6 +579,19 @@ canvas.addEventListener("touchend", function(e) {
 }, { passive: true });
 
 // Tampilkan tombol sesuai mode
+
+function setControlMode(mode) {
+  controlMode.value = mode;
+
+  document.getElementById("swipeMode")
+    .classList.toggle("active", mode === "swipe");
+
+  document.getElementById("buttonMode")
+    .classList.toggle("active", mode === "buttons");
+
+  updateControlMode();
+}
+
 function updateControlMode() {
   const buttons = document.querySelector(".controls");
 
@@ -525,6 +602,7 @@ function updateControlMode() {
 controlMode.addEventListener("change", updateControlMode);
 
 updateControlMode();
+
 
   });
 
