@@ -1,1 +1,182 @@
 
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GameVerse - Play Free Games</title>
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #10131f;
+  color: white;
+}
+
+header {
+  background: #191e30;
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: bold;
+  color: #65e6bd;
+}
+
+.hero {
+  text-align: center;
+  padding: 55px 20px;
+}
+
+.hero h1 {
+  font-size: 34px;
+  margin-bottom: 15px;
+}
+
+.hero p {
+  color: #aeb7ca;
+}
+
+.search {
+  margin: 25px auto;
+  max-width: 450px;
+}
+
+.search input {
+  width: 100%;
+  padding: 15px;
+  border: 0;
+  border-radius: 10px;
+  font-size: 16px;
+}
+
+main {
+  padding: 20px;
+}
+
+.games {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  gap: 18px;
+  margin-top: 20px;
+}
+
+.game {
+  background: #20263a;
+  padding: 15px;
+  border-radius: 14px;
+  text-align: center;
+}
+
+.game .cover {
+  font-size: 55px;
+  padding: 20px 0;
+}
+
+.game h3 {
+  margin-bottom: 12px;
+}
+
+.game button {
+  background: #65e6bd;
+  border: 0;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-weight: bold;
+}
+
+footer {
+  text-align: center;
+  padding: 35px;
+  color: #929bb0;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">🎮 GameVerse</div>
+  <div>FREE GAMES</div>
+</header>
+
+<section class="hero">
+  <h1>Play Games. Have Fun!</h1>
+  <p>Discover and play free games directly in your browser.</p>
+
+  <div class="search">
+    <input
+      type="text"
+      id="search"
+      placeholder="Search games..."
+      oninput="searchGames()"
+    >
+  </div>
+</section>
+
+<main>
+  <h2>🔥 Popular Games</h2>
+
+  <div class="games" id="games">
+
+    <div class="game">
+      <div class="cover">🐍</div>
+      <h3>Snake Game</h3>
+      <button onclick="playGame('snake')">Play Now</button>
+    </div>
+
+    <div class="game">
+      <div class="cover">🧩</div>
+      <h3>Puzzle Game</h3>
+      <button onclick="playGame('puzzle')">Play Now</button>
+    </div>
+
+    <div class="game">
+      <div class="cover">♟️</div>
+      <h3>Chess</h3>
+      <button onclick="playGame('chess')">Play Now</button>
+    </div>
+
+    <div class="game">
+      <div class="cover">🚀</div>
+      <h3>Space Game</h3>
+      <button onclick="playGame('space')">Play Now</button>
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  © 2026 GameVerse. All Rights Reserved.
+</footer>
+
+<script>
+function playGame(game) {
+  alert("Game " + game + " akan segera hadir!");
+}
+
+function searchGames() {
+  const input = document.getElementById("search")
+    .value.toLowerCase();
+
+  document.querySelectorAll(".game").forEach(card => {
+    card.style.display =
+      card.innerText.toLowerCase().includes(input)
+      ? ""
+      : "none";
+  });
+}
+</script>
+
+</body>
+</html>
+
