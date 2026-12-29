@@ -468,6 +468,64 @@ document.querySelectorAll("[data-dir]").forEach(button => {
     };
 
     changeDirection(...dirs[button.dataset.dir]);
+    
+// =============================
+// SWIPE CONTROL
+// =============================
+
+const controlMode = document.getElementById("controlMode");
+
+let touchStartX = 0;
+let touchStartY = 0;
+
+canvas.addEventListener("touchstart", function(e) {
+  if (controlMode.value !== "swipe") return;
+
+  const touch = e.changedTouches[0];
+
+  touchStartX = touch.clientX;
+  touchStartY = touch.clientY;
+
+}, { passive: true });
+
+canvas.addEventListener("touchend", function(e) {
+  if (controlMode.value !== "swipe") return;
+
+  const touch = e.changedTouches[0];
+
+  const dx = touch.clientX - touchStartX;
+  const dy = touch.clientY - touchStartY;
+
+  if (Math.max(Math.abs(dx), Math.abs(dy)) < 20) return;
+
+  if (Math.abs(dx) > Math.abs(dy)) {
+    if (dx > 0) {
+      changeDirection(1, 0);
+    } else {
+      changeDirection(-1, 0);
+    }
+  } else {
+    if (dy > 0) {
+      changeDirection(0, 1);
+    } else {
+      changeDirection(0, -1);
+    }
+  }
+
+}, { passive: true });
+
+// Tampilkan tombol sesuai mode
+function updateControlMode() {
+  const buttons = document.querySelector(".controls");
+
+  buttons.style.display =
+    controlMode.value === "buttons" ? "grid" : "none";
+}
+
+controlMode.addEventListener("change", updateControlMode);
+
+updateControlMode();
+
   });
 
 });
