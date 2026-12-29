@@ -4,53 +4,129 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Snake Game - GameVerse</title>
+<meta name="theme-color" content="#090d18">
+<title>Snake Pro | GameVerse</title>
 
 <style>
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 body {
-  background: #10131f;
+  margin: 0;
+  padding: 20px 12px;
+  background: #090d18;
   color: white;
   font-family: Arial, sans-serif;
   text-align: center;
-  padding: 15px;
 }
 
-h1 { color: #65e6bd; }
+header {
+  max-width: 500px;
+  margin: auto;
+}
+
+.logo {
+  color: #65e6bd;
+  font-size: 14px;
+  letter-spacing: 4px;
+  font-weight: bold;
+}
+
+h1 {
+  font-size: 32px;
+  margin: 12px 0 5px;
+}
+
+.subtitle {
+  color: #929bb0;
+  font-size: 14px;
+}
 
 .game-box {
-  max-width: 420px;
-  margin: auto;
-  padding: 15px;
-  background: #20263a;
-  border-radius: 16px;
+  max-width: 430px;
+  margin: 25px auto;
+  padding: 18px;
+  background: #171e30;
+  border: 1px solid #29354d;
+  border-radius: 20px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.stat {
+  padding: 12px;
+  background: #0d1424;
+  border-radius: 12px;
+}
+
+.stat small {
+  display: block;
+  color: #929bb0;
+  margin-bottom: 7px;
+}
+
+.stat strong {
+  font-size: 23px;
+  color: #65e6bd;
 }
 
 canvas {
+  display: block;
   width: 100%;
   max-width: 360px;
   height: auto;
-  background: #090d18;
-  border: 2px solid #65e6bd;
-  display: block;
-  margin: 15px auto;
+  margin: 18px auto;
+  background: #090f1c;
+  border: 2px solid #33445b;
+  border-radius: 12px;
+  touch-action: none;
 }
 
-.score {
-  font-size: 23px;
-  margin: 15px;
+.settings {
+  margin: 12px 0;
+  text-align: left;
+}
+
+select {
+  width: 100%;
+  padding: 12px;
+  margin-top: 7px;
+  color: white;
+  background: #0d1424;
+  border: 1px solid #33445b;
+  border-radius: 9px;
 }
 
 button {
-  background: #65e6bd;
-  color: #10131f;
   border: 0;
-  border-radius: 9px;
-  padding: 13px;
+  border-radius: 10px;
+  padding: 12px 17px;
   margin: 5px;
+  background: #65e6bd;
+  color: #09131a;
   font-weight: bold;
   cursor: pointer;
+  font-size: 14px;
+}
+
+button:active {
+  transform: scale(.95);
+}
+
+.secondary {
+  background: #33445b;
+  color: white;
+}
+
+#message {
+  color: #ffd166;
+  min-height: 22px;
+  font-size: 14px;
 }
 
 .controls {
@@ -58,69 +134,210 @@ button {
   grid-template-columns: repeat(3, 65px);
   justify-content: center;
   gap: 8px;
-  margin: 20px;
+  margin: 18px auto;
 }
 
 .controls button {
+  padding: 14px 0;
   font-size: 22px;
+  margin: 0;
   touch-action: none;
 }
 
-.empty { visibility: hidden; }
+.empty {
+  visibility: hidden;
+}
 
-#message {
-  color: #ffd166;
-  min-height: 22px;
+.back {
+  color: #65e6bd;
+  text-decoration: none;
+  display: inline-block;
+  margin: 10px;
+}
+
+.note {
+  color: #929bb0;
+  font-size: 12px;
+  line-height: 1.6;
 }
 </style>
 </head>
 
 <body>
 
-<h1>🐍 GameVerse Snake</h1>
+<header>
+  <div class="logo">GAMEVERSE ARCADE</div>
+  <h1>🐍 SNAKE PRO</h1>
+  <p class="subtitle">Eat • Grow • Survive</p>
+</header>
 
 <div class="game-box">
 
-  <div class="score">
-    Score: <span id="score">0</span>
+  <div class="stats">
+    <div class="stat">
+      <small>YOUR SCORE</small>
+      <strong id="score">0</strong>
+    </div>
+
+    <div class="stat">
+      <small>BEST SCORE</small>
+      <strong id="best">0</strong>
+    </div>
+
+    <div class="stat">
+      <small>LEVEL</small>
+      <strong id="level">1</strong>
+    </div>
+
+    <div class="stat">
+      <small>STATUS</small>
+      <strong id="status" style="font-size:15px">READY</strong>
+    </div>
   </div>
 
   <canvas id="board" width="360" height="360"></canvas>
 
-  <p id="message">Tekan START untuk bermain!</p>
+  <p id="message">Pilih kesulitan dan tekan START!</p>
 
-  <button onclick="startGame()">START / RESTART</button>
-  <button onclick="pauseGame()">PAUSE</button>
+  <div class="settings">
+    <label for="difficulty">Difficulty Level</label>
+    <select id="difficulty">
+      <option value="easy">Easy</option>
+      <option value="normal" selected>Normal</option>
+      <option value="hard">Hard</option>
+    </select>
+  </div>
+
+  <button onclick="startGame()">▶ START</button>
+  <button class="secondary" onclick="pauseGame()">Ⅱ PAUSE</button>
+  <button class="secondary" onclick="toggleSound()" id="soundBtn">
+    🔊 SOUND ON
+  </button>
 
   <div class="controls">
     <button class="empty"> </button>
-    <button onclick="changeDirection(0,-1)">⬆️</button>
+    <button data-dir="up">⬆️</button>
     <button class="empty"> </button>
 
-    <button onclick="changeDirection(-1,0)">⬅️</button>
-    <button onclick="changeDirection(0,1)">⬇️</button>
-    <button onclick="changeDirection(1,0)">➡️</button>
+    <button data-dir="left">⬅️</button>
+    <button data-dir="down">⬇️</button>
+    <button data-dir="right">➡️</button>
   </div>
+
+  <p class="note">
+    Use keyboard arrows or touch controls.<br>
+    Eat food to grow and increase your score.
+  </p>
 
 </div>
 
+<a href="index.html" class="back">← Back to GameVerse</a>
+
 <script>
-// 1. KONFIGURASI
+
+// =============================
+// 1. CONFIGURATION
+// =============================
+
 const canvas = document.getElementById("board");
 const ctx = canvas.getContext("2d");
 
-const tile = 18;
-const count = 20;
+const SIZE = 18;
+const GRID = 20;
 
-let snake;
-let food;
-let direction;
-let nextDirection;
+let snake = [];
+let food = null;
+
+let direction = {x: 1, y: 0};
+let nextDirection = {x: 1, y: 0};
+
 let score = 0;
-let timer = null;
-let state = "ready";
+let level = 1;
+let best = 0;
 
-// 2. MEMULAI PERMAINAN
+let state = "ready";
+let timer = null;
+let soundEnabled = true;
+let audioContext = null;
+
+const speeds = {
+  easy: 180,
+  normal: 130,
+  hard: 85
+};
+
+// =============================
+// 2. HIGH SCORE
+// =============================
+
+try {
+  best = Number(localStorage.getItem("snakeBest")) || 0;
+} catch (e) {
+  best = 0;
+}
+
+document.getElementById("best").textContent = best;
+
+// =============================
+// 3. SOUND SYSTEM
+// =============================
+
+function playSound(frequency, duration) {
+  if (!soundEnabled) return;
+
+  try {
+    const Audio = window.AudioContext ||
+                  window.webkitAudioContext;
+
+    if (!Audio) return;
+
+    if (!audioContext) {
+      audioContext = new Audio();
+    }
+
+    if (audioContext.state === "suspended") {
+      audioContext.resume();
+    }
+
+    const oscillator = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+
+    oscillator.frequency.value = frequency;
+    oscillator.type = "sine";
+
+    gain.gain.setValueAtTime(
+      0.08, audioContext.currentTime
+    );
+
+    gain.gain.exponentialRampToValueAtTime(
+      0.001,
+      audioContext.currentTime + duration
+    );
+
+    oscillator.connect(gain);
+    gain.connect(audioContext.destination);
+
+    oscillator.start();
+    oscillator.stop(
+      audioContext.currentTime + duration
+    );
+
+  } catch (e) {}
+}
+
+function toggleSound() {
+  soundEnabled = !soundEnabled;
+
+  document.getElementById("soundBtn").textContent =
+    soundEnabled ? "🔊 SOUND ON" : "🔇 SOUND OFF";
+
+  if (soundEnabled) playSound(600, 0.1);
+}
+
+// =============================
+// 4. START GAME
+// =============================
+
 function startGame() {
   clearInterval(timer);
 
@@ -134,63 +351,125 @@ function startGame() {
   nextDirection = {x: 1, y: 0};
 
   score = 0;
+  level = 1;
   state = "playing";
 
-  updateScore();
+  updateStats();
   createFood();
   draw();
 
   document.getElementById("message").textContent =
-    "Permainan dimulai!";
+    "Good luck! Eat the food!";
 
-  timer = setInterval(gameLoop, 130);
+  runTimer();
 }
 
-// 3. MEMBUAT MAKANAN
-function createFood() {
-  const emptyCells = [];
+// =============================
+// 5. GAME SPEED
+// =============================
 
-  for (let y = 0; y < count; y++) {
-    for (let x = 0; x < count; x++) {
-      if (!snake.some(part => part.x === x && part.y === y)) {
-        emptyCells.push({x, y});
+function getSpeed() {
+  const difficulty =
+    document.getElementById("difficulty").value;
+
+  return Math.max(
+    55,
+    speeds[difficulty] - (level - 1) * 7
+  );
+}
+
+function runTimer() {
+  clearInterval(timer);
+  timer = setInterval(gameLoop, getSpeed());
+}
+
+// =============================
+// 6. CREATE FOOD
+// =============================
+
+function createFood() {
+  const empty = [];
+
+  for (let y = 0; y < GRID; y++) {
+    for (let x = 0; x < GRID; x++) {
+
+      if (!snake.some(p => p.x === x && p.y === y)) {
+        empty.push({x, y});
       }
     }
   }
 
-  if (emptyCells.length === 0) {
-    state = "won";
-    clearInterval(timer);
-    document.getElementById("message").textContent =
-      "Kamu menang! Seluruh papan terisi!";
+  if (empty.length === 0) {
+    winGame();
     return;
   }
 
-  food = emptyCells[
-    Math.floor(Math.random() * emptyCells.length)
+  food = empty[
+    Math.floor(Math.random() * empty.length)
   ];
 }
 
-// 4. MENGUBAH ARAH
+// =============================
+// 7. CONTROL DIRECTION
+// =============================
+
 function changeDirection(x, y) {
   if (state !== "playing") return;
 
-  if (x === -direction.x && y === -direction.y) {
-    return;
-  }
-
-  if (x === -direction.x && y === -direction.y) {
-    return;
-  }
+  if (
+    x === -direction.x &&
+    y === -direction.y
+  ) return;
 
   nextDirection = {x, y};
 }
 
-// 5. LOGIKA UTAMA PERMAINAN
+document.addEventListener("keydown", function(e) {
+
+  const keys = {
+    ArrowUp: [0,-1],
+    ArrowDown: [0,1],
+    ArrowLeft: [-1,0],
+    ArrowRight: [1,0],
+    w: [0,-1],
+    s: [0,1],
+    a: [-1,0],
+    d: [1,0]
+  };
+
+  if (keys[e.key]) {
+    e.preventDefault();
+    changeDirection(...keys[e.key]);
+  }
+
+});
+
+document.querySelectorAll("[data-dir]").forEach(button => {
+
+  button.addEventListener("pointerdown", function(e) {
+    e.preventDefault();
+
+    const dirs = {
+      up: [0,-1],
+      down: [0,1],
+      left: [-1,0],
+      right: [1,0]
+    };
+
+    changeDirection(...dirs[button.dataset.dir]);
+  });
+
+});
+
+// =============================
+// 8. GAME LOOP
+// =============================
+
 function gameLoop() {
+
   if (state !== "playing") return;
 
-  direction = nextDirection;
+  direction = {...nextDirection};
 
   const head = {
     x: snake[0].x + direction.x,
@@ -200,32 +479,43 @@ function gameLoop() {
   const eating =
     head.x === food.x && head.y === food.y;
 
-  // Tabrakan dinding
   if (
-    head.x < 0 || head.x >= count ||
-    head.y < 0 || head.y >= count
+    head.x < 0 || head.x >= GRID ||
+    head.y < 0 || head.y >= GRID
   ) {
     endGame();
     return;
   }
 
-  // Tabrakan tubuh
-  const body = eating ? snake : snake.slice(0, -1);
+  const body = eating ? snake : snake.slice(0,-1);
 
-  if (body.some(part =>
-    part.x === head.x && part.y === head.y
+  if (body.some(p =>
+    p.x === head.x && p.y === head.y
   )) {
     endGame();
     return;
   }
 
-  // Gerakkan ular
   snake.unshift(head);
 
   if (eating) {
+
     score += 10;
-    updateScore();
+
+    level = Math.floor(score / 50) + 1;
+
+    playSound(650, 0.12);
+
+    updateStats();
     createFood();
+
+    if (state !== "playing") {
+      draw();
+      return;
+    }
+
+    runTimer();
+
   } else {
     snake.pop();
   }
@@ -233,91 +523,216 @@ function gameLoop() {
   draw();
 }
 
-// 6. MENGGAMBAR PERMAINAN
+// =============================
+// 9. DRAW BOARD
+// =============================
+
 function draw() {
-  ctx.fillStyle = "#090d18";
+
+  ctx.fillStyle = "#090f1c";
   ctx.fillRect(0, 0, 360, 360);
 
-  // Makanan
-  if (food) {
-    ctx.fillStyle = "#ff647c";
+  // GRID
+  ctx.strokeStyle = "rgba(255,255,255,0.035)";
+  ctx.lineWidth = 1;
+
+  for (let i = 0; i <= 360; i += SIZE) {
     ctx.beginPath();
-    ctx.arc(
-      food.x * tile + 9,
-      food.y * tile + 9,
-      7, 0, Math.PI * 2
-    );
-    ctx.fill();
+    ctx.moveTo(i, 0);
+    ctx.lineTo(i, 360);
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.moveTo(0, i);
+    ctx.lineTo(360, i);
+    ctx.stroke();
   }
 
-  // Ular
-  snake.forEach((part, index) => {
-    ctx.fillStyle =
-      index === 0 ? "#a1ffd9" : "#65e6bd";
+  // FOOD
+  if (food) {
+    ctx.fillStyle = "#ff647c";
+    ctx.shadowColor = "#ff647c";
+    ctx.shadowBlur = 12;
 
-    ctx.fillRect(
-      part.x * tile + 1,
-      part.y * tile + 1,
-      tile - 2,
-      tile - 2
+    ctx.beginPath();
+    ctx.arc(
+      food.x * SIZE + 9,
+      food.y * SIZE + 9,
+      7, 0, Math.PI * 2
     );
+
+    ctx.fill();
+    ctx.shadowBlur = 0;
+  }
+
+  // SNAKE
+  snake.forEach((part, index) => {
+
+    ctx.fillStyle =
+      index === 0 ? "#b8ffe6" : "#65e6bd";
+
+    ctx.shadowColor = "#65e6bd";
+    ctx.shadowBlur = index === 0 ? 12 : 4;
+
+    ctx.beginPath();
+    ctx.roundRect(
+      part.x * SIZE + 1,
+      part.y * SIZE + 1,
+      SIZE - 2,
+      SIZE - 2,
+      5
+    );
+    ctx.fill();
+
   });
+
+  ctx.shadowBlur = 0;
+
+  if (state === "paused" ||
+      state === "over" ||
+      state === "won" ||
+      state === "ready") {
+
+    ctx.fillStyle = "rgba(0,0,0,0.65)";
+    ctx.fillRect(0, 0, 360, 360);
+
+    ctx.fillStyle = "#65e6bd";
+    ctx.textAlign = "center";
+    ctx.font = "bold 26px Arial";
+
+    let title = "READY";
+
+    if (state === "paused") title = "PAUSED";
+    if (state === "over") title = "GAME OVER";
+    if (state === "won") title = "YOU WIN!";
+
+    ctx.fillText(title, 180, 165);
+
+    ctx.fillStyle = "white";
+    ctx.font = "14px Arial";
+
+    ctx.fillText(
+      state === "over"
+        ? "Tap Restart to play again"
+        : state === "paused"
+        ? "Press Resume to continue"
+        : state === "won"
+        ? "Amazing performance!"
+        : "Press START to play",
+      180, 195
+    );
+  }
 }
 
-// 7. SKOR
-function updateScore() {
+// =============================
+// 10. UPDATE STATS
+// =============================
+
+function updateStats() {
+
   document.getElementById("score").textContent = score;
+  document.getElementById("level").textContent = level;
+  document.getElementById("best").textContent = best;
+
+  document.getElementById("status").textContent =
+    state.toUpperCase();
 }
 
-// 8. GAME OVER
+// =============================
+// 11. GAME OVER
+// =============================
+
 function endGame() {
+
   state = "over";
   clearInterval(timer);
 
+  if (score > best) {
+    best = score;
+
+    try {
+      localStorage.setItem("snakeBest", best);
+    } catch (e) {}
+  }
+
+  updateStats();
+  playSound(180, 0.4);
+
   document.getElementById("message").textContent =
-    "GAME OVER! Skor: " + score;
+    "Game Over! Final Score: " + score;
+
+  draw();
 }
 
-// 9. PAUSE
+// =============================
+// 12. WIN GAME
+// =============================
+
+function winGame() {
+
+  state = "won";
+  clearInterval(timer);
+
+  if (score > best) {
+    best = score;
+
+    try {
+      localStorage.setItem("snakeBest", best);
+    } catch (e) {}
+  }
+
+  updateStats();
+
+  document.getElementById("message").textContent =
+    "Congratulations! You filled the board!";
+
+  draw();
+}
+
+// =============================
+// 13. PAUSE AND RESUME
+// =============================
+
 function pauseGame() {
+
   if (state === "playing") {
+
     state = "paused";
     clearInterval(timer);
+
     document.getElementById("message").textContent =
-      "GAME PAUSED";
+      "Game paused!";
+
   } else if (state === "paused") {
+
     state = "playing";
+
     document.getElementById("message").textContent =
-      "Permainan dilanjutkan!";
-    timer = setInterval(gameLoop, 130);
+      "Game resumed!";
+
+    runTimer();
   }
+
+  updateStats();
+  draw();
 }
 
-// 10. KEYBOARD
-document.addEventListener("keydown", function(e) {
-  const keys = {
-    ArrowUp: [0,-1],
-    ArrowDown: [0,1],
-    ArrowLeft: [-1,0],
-    ArrowRight: [1,0]
-  };
+// =============================
+// 14. INITIAL SCREEN
+// =============================
 
-  if (keys[e.key]) {
-    e.preventDefault();
-    changeDirection(...keys[e.key]);
-  }
-});
-
-// TAMPILAN AWAL
 snake = [
-  {x:10,y:10},
-  {x:9,y:10},
-  {x:8,y:10}
+  {x: 10, y: 10},
+  {x: 9, y: 10},
+  {x: 8, y: 10}
 ];
 
-food = {x:15,y:10};
+food = {x: 15, y: 10};
+
+updateStats();
 draw();
 
 </script>
+
 </body>
 </html>
