@@ -199,14 +199,25 @@ button:active {
 
   <p id="message">Pilih kesulitan dan tekan START!</p>
 
-  <div class="settings">
-    <label for="difficulty">Difficulty Level</label>
-    <select id="difficulty">
-      <option value="easy">Easy</option>
-      <option value="normal" selected>Normal</option>
-      <option value="hard">Hard</option>
-    </select>
-  </div>
+
+<div class="settings">
+  <label for="difficulty">Difficulty Level</label>
+  <select id="difficulty">
+    <option value="easy">Easy</option>
+    <option value="normal" selected>Normal</option>
+    <option value="hard">Hard</option>
+  </select>
+
+  <label for="controlMode" style="display:block;margin-top:15px">
+    Control Mode
+  </label>
+
+  <select id="controlMode">
+    <option value="swipe">Swipe Layar</option>
+    <option value="buttons" selected>Tombol Petunjuk Arah</option>
+  </select>
+</div>
+
 
   <button onclick="startGame()">▶ START</button>
   <button class="secondary" onclick="pauseGame()">Ⅱ PAUSE</button>
